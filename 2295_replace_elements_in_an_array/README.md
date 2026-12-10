@@ -4,9 +4,9 @@
 
 ### Video Walkthrough & Visual Execution
 
-[![Video Walkthrough & Visual Execution](thumbnail.png)](https://www.youtube.com/watch?v=_AaxShkXF2c)
+[![Video Walkthrough & Visual Execution](thumbnail.png)](https://www.youtube.com/watch?v=Ig49iEoxHME)
 
-**[All the code files are available at the link in the description. Happy coding!](https://www.youtube.com/watch?v=_AaxShkXF2c)**
+**[All code files and visualizers are available at the link in the description. Happy coding!](https://www.youtube.com/watch?v=Ig49iEoxHME)**
 
 **YouTube Playlist:** [Medium LeetCode Problems Playlist](https://www.youtube.com/playlist?list=PLDwpLRpPSYZI)
 
