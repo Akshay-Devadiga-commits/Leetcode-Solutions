@@ -1,23 +1,34 @@
 #include <vector>
 #include <algorithm>
-#include <cmath>
+#include <climits>
 
 class Solution {
 public:
     long long maxProduct(std::vector<int>& nums) {
         std::sort(nums.begin(), nums.end());
         int n = nums.size();
+        long long maxProd = LLONG_MIN;
         
-        long long p1 = (long long)nums[n - 1] * nums[n - 2] * nums[n - 3];
-        long long p2 = (long long)nums[0] * nums[1] * nums[n - 1];
+        long long min1 = nums[0];
+        long long min2 = nums[1];
+        long long max1 = nums[n - 1];
+        long long max2 = nums[n - 2];
+        long long max3 = nums[n - 3];
         
-        long long maxAbsPair = std::max({
-            std::abs((long long)nums[0] * nums[1]),
-            std::abs((long long)nums[0] * nums[n - 1]),
-            std::abs((long long)nums[n - 1] * nums[n - 2])
-        });
-        long long p3 = maxAbsPair * 100000LL;
+        maxProd = std::max(maxProd, max1 * max2 * max3);
+        maxProd = std::max(maxProd, min1 * min2 * max1);
         
-        return std::max({p1, p2, p3});
+        long long pool[] = {min1, min2, max1, max2};
+        long long replacements[] = {100000LL, -100000LL};
+        
+        for (int i = 0; i < 4; i++) {
+            for (int j = i + 1; j < 4; j++) {
+                for (long long r : replacements) {
+                    maxProd = std::max(maxProd, pool[i] * pool[j] * r);
+                }
+            }
+        }
+        
+        return maxProd;
     }
 };
