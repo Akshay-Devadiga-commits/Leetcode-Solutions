@@ -1,40 +1,41 @@
-package main
-
 import (
 	"sort"
 )
 
-type Solution struct{}
-
-func (s *Solution) MaxProduct(nums []int) int64 {
+func maxProduct(nums []int) int64 {
 	sort.Ints(nums)
 	n := len(nums)
 	
-	p1 := int64(nums[n-1]) * int64(nums[n-2]) * int64(nums[n-3])
-	p2 := int64(nums[0]) * int64(nums[1]) * int64(nums[n-1])
+	var maxProd int64 = -1 << 63
 	
-	abs := func(x int64) int64 {
-		if x < 0 {
-			return -x
-		}
-		return x
+	min1 := int64(nums[0])
+	min2 := int64(nums[1])
+	max1 := int64(nums[n-1])
+	max2 := int64(nums[n-2])
+	max3 := int64(nums[n-3])
+	
+	p1 := max1 * max2 * max3
+	p2 := min1 * min2 * max1
+	if p1 > maxProd {
+		maxProd = p1
+	}
+	if p2 > maxProd {
+		maxProd = p2
 	}
 	
-	max := func(a, b int64) int64 {
-		if a > b {
-			return a
+	pool := []int64{min1, min2, max1, max2}
+	replacements := []int64{100000, -100000}
+	
+	for i := 0; i < len(pool); i++ {
+		for j := i + 1; j < len(pool); j++ {
+			for _, r := range replacements {
+				p := pool[i] * pool[j] * r
+				if p > maxProd {
+					maxProd = p
+				}
+			}
 		}
-		return b
 	}
 	
-	maxAbsPair := max(
-		abs(int64(nums[0])*int64(nums[1])),
-		max(
-			abs(int64(nums[0])*int64(nums[n-1])),
-			abs(int64(nums[n-1])*int64(nums[n-2])),
-		),
-	)
-	p3 := maxAbsPair * 100000
-	
-	return max(p1, max(p2, p3))
+	return maxProd
 }
