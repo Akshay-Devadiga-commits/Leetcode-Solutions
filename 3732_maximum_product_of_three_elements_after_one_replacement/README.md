@@ -4,9 +4,9 @@
 
 ### Video Walkthrough & Visual Execution
 
-[![Video Walkthrough & Visual Execution](thumbnail.png)](https://www.youtube.com/watch?v=T69J-Dm9YGw)
+[![Video Walkthrough & Visual Execution](thumbnail.png)](https://www.youtube.com/watch?v=D9A2nM-zSe4)
 
-**[All the code files are available at the link in the description. Happy coding!](https://www.youtube.com/watch?v=T69J-Dm9YGw)**
+**[All the code files are available at the link in the description. Happy coding!](https://www.youtube.com/watch?v=D9A2nM-zSe4)**
 
 **YouTube Playlist:** [Medium LeetCode Problems Playlist](https://www.youtube.com/playlist?list=PLDwpLRpPSYZI)
 
@@ -33,7 +33,7 @@ After performing this single replacement, determine the  maximum possible produc
 
 Return an integer denoting the  maximum product  achievable.
 
-## Approach: Sorting and Extremum Selection with Replacement
+## Approach: Sorting and Extremes Selection
 
 
 
